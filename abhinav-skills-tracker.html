@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinav · Skills Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f17;
+    --bg3: #13131e;
+    --surface: #181825;
+    --surface2: #1e1e2e;
+    --border: #252538;
+    --border2: #2e2e45;
+    --text: #e8e8f0;
+    --text2: #9494b0;
+    --text3: #5a5a7a;
+    --accent: #7c6aff;
+    --accent2: #a78bfa;
+    --teal: #2dd4bf;
+    --pink: #f472b6;
+    --amber: #fbbf24;
+    --green: #34d399;
+    --red: #f87171;
+    --glow: rgba(124, 106, 255, 0.15);
+    --glow2: rgba(45, 212, 191, 0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(124,106,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 80% 80%, rgba(45,212,191,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 60% 30%, rgba(244,114,182,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GRID OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .nav-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+    color: white;
+    font-family: 'Syne', sans-serif;
+  }
+  .nav-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); }
+  .nav-subtitle { font-size: 11px; color: var(--text3); }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-link {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-link:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
+  .nav-link.active { background: rgba(124,106,255,0.15); border-color: rgba(124,106,255,0.3); color: var(--accent2); }
+
+  /* HEADER */
+  header {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,106,255,0.1);
+    border: 1px solid rgba(124,106,255,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: var(--accent2);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+  .header-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 500px;
+    margin: 0 auto 40px;
+  }
+
+  /* PROGRESS SUMMARY */
+  .progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 60px;
+  }
+  .prog-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prog-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-color, var(--accent));
+    opacity: 0.6;
+  }
+  .prog-card:hover { transform: translateY(-2px); border-color: var(--border2); }
+  .prog-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--card-color, var(--accent));
+  }
+  .prog-label { font-size: 11px; color: var(--text3); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* TIMELINE */
+  .timeline-section { margin-bottom: 60px; }
+  .section-header { margin-bottom: 28px; }
+  .section-label { font-size: 11px; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; }
+
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .timeline-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--item-color, var(--accent)) 0%, transparent 100%);
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  .timeline-item:hover { border-color: var(--item-color, var(--accent)); box-shadow: 0 0 20px rgba(124,106,255,0.08); }
+  .t-month { font-size: 11px; color: var(--text3); margin-bottom: 4px; letter-spacing: 0.05em; }
+  .t-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .t-desc { font-size: 11px; color: var(--text2); line-height: 1.5; }
+  .t-dot {
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--item-color, var(--accent));
+    opacity: 0.6;
+  }
+
+  /* ROLE CARDS */
+  .roles-section { margin-bottom: 60px; }
+  .role-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .role-tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--surface);
+    transition: all 0.2s;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+  .role-tab:hover { border-color: var(--border2); color: var(--text); }
+  .role-tab.active {
+    background: rgba(124,106,255,0.15);
+    border-color: var(--accent);
+    color: var(--accent2);
+  }
+
+  .role-content { display: none; }
+  .role-content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .role-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .role-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .role-desc { font-size: 12px; color: var(--text2); max-width: 500px; }
+  .role-progress-ring { text-align: center; flex-shrink: 0; }
+  .ring-label { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  .ring-pct { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+  .skills-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .group-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .group-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .group-count { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  .skill-list { padding: 8px; }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: default;
+    border: 1px solid transparent;
+  }
+  .skill-item:hover { background: var(--bg3); border-color: var(--border); }
+  .skill-item.learned {
+    background: rgba(52, 211, 153, 0.06);
+    border-color: rgba(52, 211, 153, 0.15);
+  }
+  .skill-name {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .skill-item.learned .skill-name {
+    color: var(--green);
+    text-decoration: line-through;
+    text-decoration-color: rgba(52,211,153,0.4);
+  }
+  .learn-btn {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text3);
+    font-size: 13px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .learn-btn:hover { background: rgba(52,211,153,0.15); border-color: var(--green); color: var(--green); }
+  .skill-item.learned .learn-btn {
+    background: rgba(52,211,153,0.2);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* COMPARISON TABLE */
+  .comparison-section { margin-bottom: 60px; }
+  .table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  thead tr { background: var(--bg3); }
+  th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  th:first-child { color: var(--text); }
+  td {
+    padding: 12px 18px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(124,106,255,0.03); }
+  .td-skill { font-weight: 500; color: var(--text); }
+  .td-priority {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .pri-critical { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+  .pri-high { background: rgba(251,191,36,0.12); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+  .pri-medium { background: rgba(124,106,255,0.12); color: var(--accent2); border: 1px solid rgba(124,106,255,0.2); }
+
+  .star-group { display: flex; gap: 2px; }
+  .star { font-size: 10px; }
+  .star.on { color: var(--amber); }
+  .star.off { color: var(--border2); }
+
+  /* GLOBAL OVERVIEW */
+  .overview-section { margin-bottom: 80px; }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+  .ov-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ov-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--card-accent, var(--accent));
+    border-radius: 3px 0 0 3px;
+  }
+  .ov-card:hover { border-color: var(--border2); transform: translateX(2px); }
+  .ov-card.learned-all { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.2); }
+  .ov-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .ov-skill-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .ov-roles { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  .role-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .ov-mini-prog { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .ov-mini-prog-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 2px; transition: width 0.5s ease; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+  }
+  footer strong { color: var(--accent2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    h1 { font-size: 32px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .role-tabs { gap: 6px; }
+    .role-tab { font-size: 11px; padding: 6px 12px; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: var(--green);
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 280px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* CONFETTI PARTICLE */
+  .confetti-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    animation: confettiFall 1.2s ease-out forwards;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100px) rotate(540deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo">A</div>
+      <div>
+        <div class="nav-title">Skills Command Center</div>
+        <div class="nav-subtitle">Abhinav · MSc Stats & DS · Pune, 2026</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#roles">By Role</a>
+      <a class="nav-link" href="#comparison">Comparison</a>
+      <a class="nav-link" href="#timeline">Timeline</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrapper">
+  <header>
+    <div class="header-badge">
+      <span></span>
+      7-Month Learning Sprint · March – September 2026
+    </div>
+    <h1>Master Your<br><em>Tech Stack</em></h1>
+    <p class="header-sub">Track every skill across 5 target roles. Mark learned. Watch your profile grow.</p>
+
+    <div class="progress-grid" id="summaryGrid">
+      <!-- filled by JS -->
+    </div>
+  </header>
+
+  <!-- TIMELINE SECTION -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-header">
+      <div class="section-label">// action plan</div>
+      <div class="section-title">7-Month Roadmap</div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item" style="--item-color: #f87171">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 1 – 2</div>
+        <div class="t-title">Foundation Sprint</div>
+        <div class="t-desc">Master Python + SQL + Statistics. Build strong fundamentals that power every other role.</div>
+      </div>
+      <div class="timeline-item" style="--item-color: #fbbf24">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 2 – 3</div>
+        <div class="t-title">Project Building</div>
+        <div class="t-desc">1 project per role = 5 GitHub projects. Real-world proof of your skills.</div>
+      </div>
+      <div class="timeline-item" style="--item-color: #7c6aff">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 3 – 4</div>
+        <div class="t-title">Cloud + MLOps</div>
+        <div class="t-desc">Learn Cloud (free tiers) + MLOps basics. Deployment skills that 80% of freshers skip.</div>
+      </div>
+      <div class="timeline-item" style="--item-color: #2dd4bf">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 4 – 5</div>
+        <div class="t-title">GenAI + LLMs</div>
+        <div class="t-desc">RAG, fine-tuning, prompt engineering. The hottest skills of 2026.</div>
+      </div>
+      <div class="timeline-item" style="--item-color: #34d399">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 5 – 6</div>
+        <div class="t-title">Polish & Portfolio</div>
+        <div class="t-desc">Resume + LinkedIn optimization. Make every project shine with storytelling.</div>
+      </div>
+      <div class="timeline-item" style="--item-color: #f472b6">
+        <div class="t-dot"></div>
+        <div class="t-month">MONTH 6 – 7</div>
+        <div class="t-title">Apply Hard</div>
+        <div class="t-desc">Send 50+ applications daily. Track responses. Interview prep in parallel.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE SECTION -->
+  <section class="roles-section" id="roles">
+    <div class="section-header">
+      <div class="section-label">// by role</div>
+      <div class="section-title">Skills by Target Role</div>
+    </div>
+
+    <div class="role-tabs">
+      <div class="role-tab active" onclick="switchRole('ds')">Data Scientist</div>
+      <div class="role-tab" onclick="switchRole('da')">Data Analyst</div>
+      <div class="role-tab" onclick="switchRole('ai')">AI Engineer</div>
+      <div class="role-tab" onclick="switchRole('ml')">ML Engineer</div>
+      <div class="role-tab" onclick="switchRole('de')">Data Engineer</div>
+    </div>
+
+    <div id="role-ds" class="role-content active"></div>
+    <div id="role-da" class="role-content"></div>
+    <div id="role-ai" class="role-content"></div>
+    <div id="role-ml" class="role-content"></div>
+    <div id="role-de" class="role-content"></div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="comparison-section" id="comparison">
+    <div class="section-header">
+      <div class="section-label">// comparison</div>
+      <div class="section-title">Cross-Role Skill Matrix</div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Data Scientist</th>
+            <th>Data Analyst</th>
+            <th>AI Engineer</th>
+            <th>ML Engineer</th>
+            <th>Data Engineer</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-skill">Python</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><span class="td-priority pri-critical">🔥 START TODAY</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">SQL</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><span class="td-priority pri-critical">🔥 MUST</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Statistics</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-critical">⚡ SUPERPOWER</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Cloud (AWS/Azure/GCP)</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><span class="td-priority pri-high">↑ HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">GenAI / LLM / RAG</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-high">↑ HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">MLOps / Deployment</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-high">↑ HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Pandas / NumPy</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-medium">◆ MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Deep Learning (PyTorch/TF)</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-high">↑ HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Docker / Containers</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-medium">◆ MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="td-skill">Power BI / Tableau</td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><div class="star-group"><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span></div></td>
+            <td><span class="td-priority pri-medium">◆ MEDIUM</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- OVERVIEW SECTION -->
+  <section class="overview-section" id="overview">
+    <div class="section-header">
+      <div class="section-label">// all skills</div>
+      <div class="section-title">Complete Skills Overview</div>
+    </div>
+    <div class="overview-grid" id="overviewGrid">
+      <!-- filled by JS -->
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrapper">
+    Built for <strong>Abhinav</strong> · MSc Statistics & Data Science · Pune, Maharashtra · 7-Month Sprint 2026<br>
+    <span style="color: var(--text3); margin-top: 6px; display: block;">Click the ✓ button on any skill to mark it as learned. Progress is saved in your browser.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const roles = {
+  ds: {
+    name: "Data Scientist",
+    color: "#7c6aff",
+    desc: "Most repeated & important role for freshers with MSc Stats",
+    groups: [
+      {
+        name: "Core Must-Have",
+        color: "#f87171",
+        skills: ["Python","SQL","Statistical Modeling","Machine Learning Algorithms","Pandas","NumPy","Data Manipulation","Data Visualization","Regression","Hypothesis Testing","Probability & Statistics","Feature Engineering","Model Evaluation"]
+      },
+      {
+        name: "Highly Valuable",
+        color: "#fbbf24",
+        skills: ["Deep Learning","PyTorch","TensorFlow / Keras","Generative AI (GenAI)","Large Language Models (LLM)","Prompt Engineering","Fine-tuning / LoRA","Retrieval-Augmented Generation (RAG)","Model Deployment","API Development for Models","MLOps","Docker","Git / Version Control","Cloud Platforms (AWS / Azure / GCP)","Big Data Tools (Spark / Hadoop)","Communication Skills","Stakeholder Management"]
+      },
+      {
+        name: "Nice-to-Have",
+        color: "#7c6aff",
+        skills: ["Matplotlib / Seaborn / Plotly","Power BI","Optimization (CPLEX / Gurobi)","Shell Scripting","NoSQL Databases","CI/CD (Jenkins / GitLab)","MLflow / Kubeflow","NLP / Computer Vision"]
+      }
+    ]
+  },
+  da: {
+    name: "Data Analyst",
+    color: "#2dd4bf",
+    desc: "Best entry-level role for freshers – easy first internship",
+    groups: [
+      {
+        name: "Core Must-Have",
+        color: "#f87171",
+        skills: ["SQL","Excel","Analytical Skills","Data Analysis","Data Interpretation / Insights","Communication Skills","Problem-Solving Skills","Statistics / Statistical Analysis","Data Visualization","Attention to Detail","Critical Thinking"]
+      },
+      {
+        name: "Highly Valuable",
+        color: "#fbbf24",
+        skills: ["Power BI","Tableau","Python","Data Manipulation","ETL Processes","Dashboard Development","Stakeholder Management / Presentation Skills","Data Quality / Data Management","Reporting","Pivot Tables / VLOOKUP"]
+      },
+      {
+        name: "Nice-to-Have",
+        color: "#7c6aff",
+        skills: ["Snowflake","Big Data Tools (Hadoop)","Cloud Technologies (AWS / GCP / Databricks)","Oracle EPM / Analytics Cloud","Power Automate","R","Domain Knowledge (BFSI / Finance)","Looker / BigQuery"]
+      }
+    ]
+  },
+  ai: {
+    name: "AI Engineer",
+    color: "#f472b6",
+    desc: "Fastest growing & highest paying role in 2026 – GenAI boom",
+    groups: [
+      {
+        name: "Core Must-Have",
+        color: "#f87171",
+        skills: ["Python","Machine Learning Frameworks (TF / PyTorch / Keras)","Deep Learning / Neural Networks","Model Deployment / Production Deployment","Generative AI (GenAI)","Large Language Models (LLM)","Prompt Engineering","Retrieval-Augmented Generation (RAG)","Cloud Platforms (AWS / Azure / GCP)","Communication Skills"]
+      },
+      {
+        name: "Highly Valuable",
+        color: "#fbbf24",
+        skills: ["Fine-Tuning / LoRA","Vector Databases (Pinecone / Chroma / Weaviate)","Embeddings / Vector Search","Hugging Face","NLP / Natural Language Processing","MLOps / LLMOps","API Development / Integration","Scikit-learn","Azure AI Services"]
+      },
+      {
+        name: "Nice-to-Have",
+        color: "#7c6aff",
+        skills: ["C#","Kubernetes","NoSQL Databases","Modern UI Frameworks","SciPy / Pandas / Matplotlib","Microservices"]
+      }
+    ]
+  },
+  ml: {
+    name: "ML Engineer",
+    color: "#fbbf24",
+    desc: "Bridge between Data Scientist & AI Engineer – production focus",
+    groups: [
+      {
+        name: "Core Must-Have",
+        color: "#f87171",
+        skills: ["Python","ML Frameworks (TF / PyTorch / Scikit-learn)","Machine Learning Algorithms","Model Deployment / Production","Cloud ML Platforms (SageMaker / Vertex AI / Azure ML)","Docker / Containerization","MLOps Tools (MLflow / Kubeflow / Airflow / CI/CD)","Data Structures & Algorithms","Problem-Solving Skills","Feature Engineering","Model Evaluation / Hyper-parameter Tuning"]
+      },
+      {
+        name: "Highly Valuable",
+        color: "#fbbf24",
+        skills: ["Deep Learning / Neural Networks","Automated ML Pipelines","Kubernetes / Orchestration","Software Engineering Practices","Data Handling (Pandas / NumPy / SQL)","Model Optimization / Compression","Generative AI / LLMs","Business Understanding"]
+      },
+      {
+        name: "Nice-to-Have",
+        color: "#7c6aff",
+        skills: ["Prompt Engineering / Fine-Tuning","Data Augmentation","Statistics / Mathematics","Big Data Tools (Spark)"]
+      }
+    ]
+  },
+  de: {
+    name: "Data Engineer",
+    color: "#34d399",
+    desc: "Backend powerhouse role – very high demand in Pune",
+    groups: [
+      {
+        name: "Core Must-Have",
+        color: "#f87171",
+        skills: ["SQL (Advanced)","Python","ETL / ELT Processes","Data Pipelines","Snowflake","AWS (S3, Glue, Lambda, Athena)","Apache Spark / PySpark","Data Modeling (Star / Snowflake Schemas)","Databricks","DBT (Data Build Tool)"]
+      },
+      {
+        name: "Highly Valuable",
+        color: "#fbbf24",
+        skills: ["Cloud Platforms (AWS / Azure / GCP)","Apache Airflow / Orchestration","Big Data Technologies (Spark, Kafka)","Data Warehousing / Data Lakes","Docker / Containerization","CI/CD Fundamentals","Data Ingestion (Parquet, Iceberg)","Data Quality / Profiling"]
+      },
+      {
+        name: "Nice-to-Have",
+        color: "#7c6aff",
+        skills: ["Kafka (Streaming)","Informatica / Ab Initio","NoSQL Databases","Data Governance Tools","Oracle / PostgreSQL"]
+      }
+    ]
+  }
+};
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+function loadLearned() {
+  try { return new Set(JSON.parse(localStorage.getItem('learned_skills') || '[]')); }
+  catch { return new Set(); }
+}
+function saveLearned(set) {
+  localStorage.setItem('learned_skills', JSON.stringify([...set]));
+}
+let learned = loadLearned();
+
+// ─── RENDER ROLES ────────────────────────────────────────────────────────────
+function makeSkillId(skillName) {
+  return 'skill_' + skillName.replace(/[^a-zA-Z0-9]/g, '_');
+}
+
+function renderRoles() {
+  Object.entries(roles).forEach(([key, role]) => {
+    const container = document.getElementById(`role-${key}`);
+    const total = role.groups.reduce((a, g) => a + g.skills.length, 0);
+    const done = role.groups.reduce((a, g) => a + g.skills.filter(s => learned.has(makeSkillId(s))).length, 0);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    container.innerHTML = `
+      <div class="role-header">
+        <div>
+          <div class="role-title" style="color:${role.color}">${role.name}</div>
+          <div class="role-desc">${role.desc}</div>
+        </div>
+        <div class="role-progress-ring">
+          <div class="ring-pct" style="color:${role.color}">${pct}%</div>
+          <div class="ring-label">${done} / ${total} learned</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+        ${role.groups.map(g => `
+          <div class="skills-group">
+            <div class="group-header">
+              <div class="group-dot" style="background:${g.color}"></div>
+              <div class="group-name">${g.name}</div>
+              <div class="group-count">${g.skills.filter(s => learned.has(makeSkillId(s))).length}/${g.skills.length}</div>
+            </div>
+            <div class="skill-list">
+              ${g.skills.map(skill => {
+                const id = makeSkillId(skill);
+                const isLearned = learned.has(id);
+                return `
+                  <div class="skill-item ${isLearned ? 'learned' : ''}" id="item_${id}">
+                    <span class="skill-name">${skill}</span>
+                    <button class="learn-btn" onclick="toggleSkill('${id}', '${skill.replace(/'/g,"\\'")}', '${key}')" title="${isLearned ? 'Mark as not learned' : 'Mark as learned'}">
+                      ${isLearned ? '✓' : '+'}
+                    </button>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  });
+}
+
+// ─── RENDER OVERVIEW ─────────────────────────────────────────────────────────
+const overviewSkills = [
+  { name: "Python", roles: ["DS","DA","AI","ML","DE"], color: "#f87171", priority: "critical" },
+  { name: "SQL", roles: ["DS","DA","ML","DE"], color: "#f87171", priority: "critical" },
+  { name: "Statistics", roles: ["DS","DA","ML"], color: "#f87171", priority: "critical" },
+  { name: "Machine Learning", roles: ["DS","AI","ML"], color: "#fbbf24", priority: "high" },
+  { name: "Deep Learning", roles: ["DS","AI","ML"], color: "#fbbf24", priority: "high" },
+  { name: "GenAI / LLMs", roles: ["DS","AI","ML"], color: "#f472b6", priority: "high" },
+  { name: "RAG", roles: ["DS","AI"], color: "#f472b6", priority: "high" },
+  { name: "Prompt Engineering", roles: ["DS","AI","ML"], color: "#f472b6", priority: "high" },
+  { name: "Cloud (AWS/Azure/GCP)", roles: ["DS","AI","ML","DE"], color: "#2dd4bf", priority: "high" },
+  { name: "Docker", roles: ["DS","AI","ML","DE"], color: "#2dd4bf", priority: "high" },
+  { name: "MLOps", roles: ["DS","AI","ML"], color: "#7c6aff", priority: "high" },
+  { name: "Pandas / NumPy", roles: ["DS","DA","ML"], color: "#7c6aff", priority: "medium" },
+  { name: "PyTorch / TensorFlow", roles: ["DS","AI","ML"], color: "#7c6aff", priority: "high" },
+  { name: "Power BI / Tableau", roles: ["DA"], color: "#34d399", priority: "medium" },
+  { name: "Git / Version Control", roles: ["DS","AI","ML","DE"], color: "#34d399", priority: "medium" },
+  { name: "Snowflake", roles: ["DA","DE"], color: "#34d399", priority: "medium" },
+  { name: "Apache Spark / PySpark", roles: ["DS","DE"], color: "#34d399", priority: "medium" },
+  { name: "ETL / Data Pipelines", roles: ["DA","DE"], color: "#34d399", priority: "medium" },
+  { name: "Hugging Face", roles: ["AI"], color: "#f472b6", priority: "medium" },
+  { name: "Vector Databases", roles: ["AI"], color: "#f472b6", priority: "medium" },
+  { name: "Feature Engineering", roles: ["DS","ML"], color: "#fbbf24", priority: "medium" },
+  { name: "Data Visualization", roles: ["DS","DA"], color: "#7c6aff", priority: "medium" },
+  { name: "Excel", roles: ["DA"], color: "#34d399", priority: "medium" },
+  { name: "Kubernetes", roles: ["AI","ML","DE"], color: "#2dd4bf", priority: "medium" },
+];
+
+const roleBadgeColors = {
+  DS: { bg: "rgba(124,106,255,0.15)", color: "#a78bfa" },
+  DA: { bg: "rgba(45,212,191,0.12)", color: "#2dd4bf" },
+  AI: { bg: "rgba(244,114,182,0.12)", color: "#f472b6" },
+  ML: { bg: "rgba(251,191,36,0.12)", color: "#fbbf24" },
+  DE: { bg: "rgba(52,211,153,0.12)", color: "#34d399" },
+};
+
+function renderOverview() {
+  const grid = document.getElementById('overviewGrid');
+  grid.innerHTML = overviewSkills.map(s => {
+    const id = makeSkillId(s.name);
+    const isLearned = learned.has(id);
+    return `
+      <div class="ov-card ${isLearned ? 'learned-all' : ''}" id="ov_${id}" style="--card-accent:${s.color}">
+        <div class="ov-top">
+          <span class="ov-skill-name">${s.name}</span>
+          <button class="learn-btn" onclick="toggleOverviewSkill('${id}', '${s.name.replace(/'/g,"\\'")}')">
+            ${isLearned ? '✓' : '+'}
+          </button>
+        </div>
+        <div class="ov-roles">
+          ${s.roles.map(r => `<span class="role-badge" style="background:${roleBadgeColors[r].bg};color:${roleBadgeColors[r].color}">${r}</span>`).join('')}
+        </div>
+        <div class="ov-mini-prog">
+          <div class="ov-mini-prog-fill" style="width:${isLearned?100:0}%"></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─── SUMMARY GRID ────────────────────────────────────────────────────────────
+function renderSummary() {
+  const allSkills = new Set();
+  Object.values(roles).forEach(r => r.groups.forEach(g => g.skills.forEach(s => allSkills.add(makeSkillId(s)))));
+  const total = allSkills.size;
+  const done = [...allSkills].filter(id => learned.has(id)).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const cards = [
+    { num: total, label: "Total Skills", color: "#7c6aff" },
+    { num: done, label: "Learned", color: "#34d399" },
+    { num: total - done, label: "Remaining", color: "#f87171" },
+    { num: pct + "%", label: "Progress", color: "#fbbf24" },
+    { num: "5", label: "Target Roles", color: "#2dd4bf" },
+    { num: "7", label: "Months Left", color: "#f472b6" },
+  ];
+
+  document.getElementById('summaryGrid').innerHTML = cards.map(c => `
+    <div class="prog-card" style="--card-color:${c.color}">
+      <div class="prog-number">${c.num}</div>
+      <div class="prog-label">${c.label}</div>
+    </div>`).join('');
+}
+
+// ─── TOGGLE SKILL ────────────────────────────────────────────────────────────
+function toggleSkill(id, name, roleKey) {
+  if (learned.has(id)) {
+    learned.delete(id);
+    showToast(`Unmarked: ${name}`);
+  } else {
+    learned.add(id);
+    spawnConfetti();
+    showToast(`✓ Learned: ${name}`);
+  }
+  saveLearned(learned);
+  renderRoles();
+  renderOverview();
+  renderSummary();
+  // restore active tab
+  document.querySelectorAll('.role-tab').forEach((t, i) => {
+    const keys = ['ds','da','ai','ml','de'];
+    if (keys[i] === roleKey) t.classList.add('active'); else t.classList.remove('active');
+  });
+  document.querySelectorAll('.role-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(`role-${roleKey}`).classList.add('active');
+}
+
+function toggleOverviewSkill(id, name) {
+  if (learned.has(id)) {
+    learned.delete(id);
+    showToast(`Unmarked: ${name}`);
+  } else {
+    learned.add(id);
+    spawnConfetti();
+    showToast(`✓ Learned: ${name}`);
+  }
+  saveLearned(learned);
+  renderOverview();
+  renderSummary();
+  // also update roles if open
+  const activeRole = document.querySelector('.role-content.active');
+  if (activeRole) {
+    const activeTab = document.querySelector('.role-tab.active');
+    if (activeTab) {
+      const keys = ['ds','da','ai','ml','de'];
+      const idx = [...document.querySelectorAll('.role-tab')].indexOf(activeTab);
+      renderRoles();
+      document.querySelectorAll('.role-content').forEach(c => c.classList.remove('active'));
+      document.getElementById(`role-${keys[idx]}`).classList.add('active');
+    }
+  }
+}
+
+// ─── ROLE TABS ────────────────────────────────────────────────────────────────
+function switchRole(key) {
+  document.querySelectorAll('.role-tab').forEach((t, i) => {
+    const keys = ['ds','da','ai','ml','de'];
+    if (keys[i] === key) t.classList.add('active'); else t.classList.remove('active');
+  });
+  document.querySelectorAll('.role-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(`role-${key}`).classList.add('active');
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── CONFETTI ────────────────────────────────────────────────────────────────
+function spawnConfetti() {
+  const colors = ['#7c6aff','#2dd4bf','#f472b6','#fbbf24','#34d399','#f87171'];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-particle';
+    el.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      top: ${Math.random() * 50 + 20}vh;
+      width: ${Math.random() * 8 + 4}px;
+      height: ${Math.random() * 8 + 4}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-delay: ${Math.random() * 0.4}s;
+      animation-duration: ${Math.random() * 0.6 + 0.8}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+  }
+}
+
+// ─── NAV SCROLL HIGHLIGHT ────────────────────────────────────────────────────
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => {
+  link.addEventListener('click', function() {
+    navLinks.forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderRoles();
+renderOverview();
+renderSummary();
+</script>
+</body>
+</html>
